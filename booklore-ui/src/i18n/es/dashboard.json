@@ -3,13 +3,13 @@
         "pageTitle": "Panel",
         "welcomeTitle": "Bienvenido a BookLore!",
         "welcomeSubtitle": "Vamos a crear tu primera biblioteca",
-        "welcomeDescription": "Una biblioteca es donde viven todos tus libros. Comienza a construir tu coleccion digital hoy!",
+        "welcomeDescription": "Una biblioteca es donde viven todos tus libros. ¡Comienza a construir tu colección digital hoy!",
         "createLibrary": "Crear tu biblioteca",
         "customizeDashboard": "Personalizar panel"
     },
     "scroller": {
         "noBooksFound": "No se encontraron libros para este carrusel.",
-        "loadError": "Error al cargar los libros. Por favor, intenta actualizar la pagina.",
+        "loadError": "Error al cargar los libros. Por favor, intenta actualizar la página.",
         "continueListening": "Seguir escuchando",
         "continueReading": "Seguir leyendo",
         "recentlyAdded": "Añadidos recientemente",
@@ -55,7 +55,7 @@
             "readStatus": "Estado de lectura",
             "dateFinished": "Fecha de finalización",
             "readingProgress": "Progreso de lectura",
-            "bookType": "Tipo de libro",
+            "bookType": "Formato de archivo",
             "pageCount": "Páginas"
         },
         "sortDirections": {

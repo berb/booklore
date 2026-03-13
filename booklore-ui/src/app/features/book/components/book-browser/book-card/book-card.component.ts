@@ -688,13 +688,6 @@ export class BookCardComponent implements OnInit, OnChanges, OnDestroy {
     }
   }
 
-  prepareNavigation(book: Book): void {
-    const allBookIds = this.bookNavigationService.getAvailableBookIds();
-    if (allBookIds.length > 0) {
-      this.bookNavigationService.setNavigationContext(allBookIds, book.id);
-    }
-  }
-
   openBookInfo(book: Book): void {
     const allBookIds = this.bookNavigationService.getAvailableBookIds();
     if (allBookIds.length > 0) {
@@ -897,6 +890,7 @@ export class BookCardComponent implements OnInit, OnChanges, OnDestroy {
       case 'm4b':
       case 'm4a':
       case 'mp3':
+      case 'opus':
         return 'pi pi-headphones';
       default:
         return 'pi pi-file';

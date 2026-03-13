@@ -13,6 +13,7 @@ import org.booklore.model.dto.Library;
 import org.booklore.model.dto.request.AuthorMatchRequest;
 import org.booklore.model.dto.request.AuthorUpdateRequest;
 import org.booklore.model.entity.AuthorEntity;
+import org.booklore.model.entity.BookMetadataEntity;
 import org.booklore.model.enums.AuditAction;
 import org.booklore.model.enums.AuthorMetadataSource;
 import org.booklore.repository.AuthorRepository;
@@ -82,6 +83,13 @@ public class AuthorMetadataService {
                     List<AuthorSearchResult> results = provider.searchAuthors(name, region);
                     return results != null ? results.stream() : java.util.stream.Stream.empty();
                 })
+                .toList();
+    }
+
+    public List<AuthorSearchResult> lookupAuthorByAsin(String asin, String region) {
+        return authorParserMap.values().stream()
+                .map(provider -> provider.getAuthorByAsin(asin, region))
+                .filter(java.util.Objects::nonNull)
                 .toList();
     }
 
@@ -182,6 +190,13 @@ public class AuthorMetadataService {
             if (author == null) continue;
 
             String authorName = author.getName();
+
+            if (author.getBookMetadataEntityList() != null) {
+                for (BookMetadataEntity metadata : author.getBookMetadataEntityList()) {
+                    metadata.getAuthors().remove(author);
+                }
+            }
+
             fileService.deleteAuthorImages(authorId);
             authorRepository.delete(author);
 
